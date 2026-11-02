@@ -23,6 +23,7 @@ STEPS = [
     ("external",   [["lndb_prio.py"]]),
     ("reference",  [["anchor.py"]]),
     ("audits",     [["bin_audit.py"], ["clamp_audit.py"]]),
+    ("dispersion", [["rev_dispersion.py", c] for c in COHORTS]),
     ("stability",  [["boot_triage.py", c, "500", "50", "0,1,2,3,4", "halv50"] for c in COHORTS]
                    + [["halving_check.py"]]),
     ("print",      [["ms_print_w03.py"], ["extra_w03.py"], ["drop_bkl.py"], ["rean_print.py"]]),

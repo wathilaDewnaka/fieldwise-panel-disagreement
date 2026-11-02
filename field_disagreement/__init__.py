@@ -43,7 +43,7 @@ from .engine import (TriageExperiment, Calibrator, Decision, ExperimentRunner,
                      decide_or_defer)
 from .objectives import Objective
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     # the panel reductions a domain uses

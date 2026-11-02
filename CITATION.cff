@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Field-level prediction of expert-panel disagreement: code"
-version: 1.0.0
+version: 1.1.0
 license: MIT
 doi: 10.5281/zenodo.23637205
 repository-code: "https://github.com/wathilaDewnaka/fieldwise-panel-disagreement"
@@ -21,6 +21,10 @@ authors:
     given-names: Maninda
     affiliation: University of Westminster
     orcid: "https://orcid.org/0009-0007-0340-8940"
+  - family-names: Astley
+    given-names: Susan
+    affiliation: The University of Manchester
+    orcid: "https://orcid.org/0000-0002-2989-2765"
 keywords:
   - inter-reader variability
   - expert disagreement
@@ -39,6 +43,8 @@ preferred-citation:
       given-names: Achala
     - family-names: Edirisooriya
       given-names: Maninda
+    - family-names: Astley
+      given-names: Susan
   journal: "Computers in Biology and Medicine"
   year: 2026
   notes: "Submitted"

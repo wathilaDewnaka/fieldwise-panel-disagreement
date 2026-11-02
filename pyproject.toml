@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "field_disagreement"
-version = "1.0.0"
+version = "1.1.0"
 description = "Field-level prediction of expert-panel disagreement for review prioritisation (lung-nodule CT, glaucoma fundus images)"
 # Installing the package (`pip install -e ".[lidc]"`) is needed only for LIDC-IDRI
 # preprocessing, and that needs Python 3.11: pylidc 0.2.3, the last release (2020),

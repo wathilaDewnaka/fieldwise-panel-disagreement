@@ -30,12 +30,12 @@ The reference-diagnosis analysis also reads
 ## Running
 
 ```
-python run_all.py              # all steps, in order (about 8 h on a laptop CPU)
+python run_all.py              # all steps, in order (about 12 h on a laptop CPU)
 python run_all.py reanalysis   # one step
 ```
 
 `compute` takes about 2 h (about 20 min per cohort and seed) and `bootstrap` about
-45 min per cohort; every other step takes minutes. `ms_compute.py` saves after each
+45 min per cohort, and `dispersion` about 2 h per cohort; every other step takes minutes. `ms_compute.py` saves after each
 cohort and seed, so an interrupted run resumes where it stopped, and
 `python ms_compute.py LIDC 43` runs a single pair.
 
@@ -56,6 +56,7 @@ Each script writes a `.pkl` next to itself, and a `log_*.txt` with its printed o
 | external | `lndb_prio.py` | field prioritisation on LNDb |
 | reference | `anchor.py` | disagreement and the reference diagnosis |
 | audits | `bin_audit.py`, `clamp_audit.py` | annotation-dependent preprocessing (Robustness) |
+| dispersion | `rev_dispersion.py <cohort>` | every arm re-scored against seven other dispersion measures (Robustness, Table A.1; about 2 h per cohort) |
 | stability | `boot_triage.py <cohort> 500 50 0,1,2,3,4 halv50`, `halving_check.py` | triage intervals with 50 halvings per draw (about 50 min per cohort) |
 | print | `ms_print_w03.py`, `extra_w03.py`, `drop_bkl.py`, `rean_print.py` | print the numbers as quoted in the text |
 
