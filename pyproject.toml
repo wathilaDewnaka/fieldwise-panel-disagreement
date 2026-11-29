@@ -14,7 +14,8 @@ description = "Field-level prediction of expert-panel disagreement for review pr
 requires-python = ">=3.10,<3.12"
 license = { text = "MIT" }
 authors = [{ name = "Wathila Karunathilake" }, { name = "Guhanathan Poravi" },
-           { name = "Achala Aponso" }, { name = "Maninda Edirisooriya" }]
+           { name = "Achala Aponso" }, { name = "Maninda Edirisooriya" },
+           { name = "Susan Astley" }]
 keywords = ["inter-reader-variability", "expert-disagreement", "learning-to-defer",
             "medical-imaging", "lung-nodule", "glaucoma"]
 
