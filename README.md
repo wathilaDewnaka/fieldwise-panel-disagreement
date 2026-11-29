@@ -4,7 +4,7 @@
 
 Code for the paper
 
-> W. Karunathilake, G. Poravi, A. Aponso, M. Edirisooriya.
+> W. Karunathilake, G. Poravi, A. Aponso, M. Edirisooriya, S. Astley.
 > *Field-level prediction of expert-panel disagreement for review prioritisation in
 > lung-nodule CT and glaucoma fundus images.* Submitted to Computers in Biology and Medicine.
 
