@@ -4,14 +4,14 @@
 
 Code for the paper
 
-> W. Karunathilake, G. Poravi, A. Aponso, M. Edirisooriya, S. Astley.
+> W. Karunathilake, G. Poravi, A. Aponso, M. Edirisooriya, S. A. Theodossiadis.
 > *Field-level prediction of expert-panel disagreement for review prioritisation in
-> lung-nodule CT and glaucoma fundus images.* Submitted to Computers in Biology and Medicine.
+> lung-nodule CT and glaucoma fundus images.* Submitted to Biomedical Signal Processing and Control.
 
 From an image, the method predicts how much an expert panel will disagree on **each field**
 of a structured report (for a lung nodule: subtlety, sphericity, margin, lobulation,
 spiculation, texture, malignancy; for a fundus image: cup-to-disc ratios and disc/cup sizes),
-and uses the predicted vector to choose which cases, and which fields, a second reader
+and uses the predicted vector to choose which cases, and which fields, an additional reader
 should review. The repository contains the training code for all nine compared methods,
 the preprocessing of the three cohorts, and the scripts that recompute every number,
 table and figure in the paper from the stored per-item test predictions.
