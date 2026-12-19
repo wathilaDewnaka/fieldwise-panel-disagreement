@@ -18,6 +18,7 @@ STEPS = [
     ("baselines",  [["rev_handcrafted.py"], ["rev_fields_w.py"], ["rev_sigma_w.py"], ["rev_embed.py"]]),
     ("reanalysis", [["reanalysis.py", c, p] for c in COHORTS for p in "ABC"]),
     ("workload",   [["review_workload.py"]]),
+    ("second",     [["second_reading.py", c] for c in COHORTS]),
     ("glaucoma",   [["glaucoma_votes.py"]]),
     ("routing",    [["field_routing.py", c] for c in COHORTS] + [["undecided_routing.py"]]),
     ("external",   [["lndb_prio.py"]]),
