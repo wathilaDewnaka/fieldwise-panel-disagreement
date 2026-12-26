@@ -32,6 +32,12 @@ Fundus    Chaksu only. Is a dispute reproducible at equal level? The pair-to-pai
           zero; interval by the clustered bootstrap, p by 1000 shuffles within strata.
 Intervals fold-stratified, patient-clustered bootstrap, 1000 draws.
 
+READ WITH level_robust.py. On LIDC-IDRI the pair-to-pair comparison with the no-dispute panels
+has no power: planted disputes lower the pair-to-pair rho at a fixed panel mean, and the
+recorded value lies below the no-dispute range. It is no evidence for or against a dispute
+beyond the level. On Chaksu, most of the within-level pair-to-pair rho comes from systematic
+differences between the experts.
+
     python level_heldout.py LIDC ; python level_heldout.py Chaksu
 """
 ROOT = __import__("pathlib").Path(__file__).resolve().parents[2].as_posix()
