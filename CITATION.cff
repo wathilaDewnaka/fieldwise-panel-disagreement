@@ -33,7 +33,7 @@ keywords:
   - glaucoma
 preferred-citation:
   type: article
-  title: "Field-level prediction of expert-panel disagreement for review prioritisation in lung-nodule CT and glaucoma fundus images"
+  title: "What do reader-disagreement scores measure? A level-aware evaluation on lung-nodule CT and glaucoma fundus images"
   authors:
     - family-names: Karunathilake
       given-names: Wathila

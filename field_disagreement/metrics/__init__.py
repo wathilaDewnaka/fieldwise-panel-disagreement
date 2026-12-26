@@ -20,9 +20,12 @@ from .distribution import (emd_distance, kl_divergence, distribution_entropy,
 from .bootstrap import (bootstrap_auc_ci, disagreement_separation, rank_agreement,
                         aggregate_folds, paired_fold_test, paired_auc_bootstrap)
 from .rank import spearman
+from .source_split import level_strata, source_split
 from .paired import paired_t_interval, paired_comparison
 
 __all__ = [
+    "level_strata",
+    "source_split",
     "paired_t_interval",
     "paired_comparison",
     "roc_auc",

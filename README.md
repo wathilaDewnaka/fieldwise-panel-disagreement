@@ -5,8 +5,18 @@
 Code for the paper
 
 > W. Karunathilake, G. Poravi, A. Aponso, M. Edirisooriya, S. A. Theodossiadis.
-> *Field-level prediction of expert-panel disagreement for review prioritisation in
+> *What do reader-disagreement scores measure? A level-aware evaluation on
 > lung-nodule CT and glaucoma fundus images.* Submitted to Biomedical Signal Processing and Control.
+
+**Check your own disagreement score.** `source_split` divides a Spearman correlation, or an AUC,
+into the part that follows the rating level and the part beyond it, and gives the best score that
+the level alone could reach. It needs only per-item scores and the readers' ratings:
+
+```python
+from field_disagreement.metrics import level_strata, source_split
+strata = level_strata(ratings.mean(1), n_readers=n_readers)   # continuous readings: bin_size=8
+source_split(prediction, ratings.std(1), strata)              # total, level, within, level_only_max
+```
 
 From an image, the method predicts how much an expert panel will disagree on **each field**
 of a structured report (for a lung nodule: subtlety, sphericity, margin, lobulation,

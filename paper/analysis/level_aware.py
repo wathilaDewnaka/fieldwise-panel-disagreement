@@ -1,4 +1,4 @@
-"""Level-aware evaluation (manuscript Section 3.5.5 and the results on disagreement
+"""Level-aware evaluation (manuscript Section 3.6 and the results on disagreement
 beyond the rating level). CPU only; no network is trained or rescored.
 
 On a bounded scale the readers' spread is limited by their mean (the field's

@@ -1,4 +1,4 @@
-"""How firm are the two reader-agreement findings of Section 4.6? (level_heldout.py)
+"""How firm are the two reader-agreement findings of Section 4.2? (level_heldout.py)
 
 Scores recorded readings and stored predictions. No network or image model is trained.
 

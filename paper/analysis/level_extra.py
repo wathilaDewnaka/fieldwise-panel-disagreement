@@ -1,4 +1,4 @@
-"""Level-aware contrasts that need no network (manuscript Section 4.6; Supplementary
+"""Level-aware contrasts that need no network (manuscript Section 4.2; Supplementary
 Section S3). CPU only; no network is trained or rescored.
 
   1. the frozen-feature baselines (DINOv2 ViT-B/14 class token; the 45 hand-crafted

@@ -1,5 +1,5 @@
 """Each arm's level-adjusted rho with its own 95% interval (against zero), under the
-own-level and the all-field adjustment of Section 3.5.5. Scoring of the stored test
+own-level and the all-field adjustment of Section 3.6. Scoring of the stored test
 predictions; no network or image baseline is trained. The adjustment curves are those of
 level_aware.py (own level) and level_extra.py (all fields' levels).
 

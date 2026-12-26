@@ -26,7 +26,14 @@ chaksu = {"fields": ["ACDR", "VCDR", "HCDR", "Disc area", "Cup area", "Rim area"
           "P_emd": [.095, .174, .220, .219, .521, .198, .218, .189, .463, .502],
           "D_reg": [.138, .232, .250, .188, .410, -.021, .178, .148, .369, .372]}
 
-fig, axes = plt.subplots(1, 2, figsize=(6.84, 3.2),
+# 95% intervals (paper/analysis/perfield_intervals.py)
+lidc["ci"] = {"H_fld": ([.432, .096, .474, .424, .409, .511, .388], [.544, .205, .575, .525, .522, .595, .502]),
+              "P_emd": ([.369, .004, .420, .351, .379, .461, .303], [.485, .106, .530, .469, .496, .554, .424]),
+              "D_reg": ([-.236, -.034, .026, .155, .207, -.063, .357], [-.115, .089, .152, .271, .328, .046, .474])}
+chaksu["ci"] = {"H_fld": ([.172, .239, .282, .216, .495, .172, .180, .179, .434, .471], [.262, .328, .372, .305, .571, .264, .274, .274, .519, .547]),
+                "P_emd": ([.056, .132, .180, .174, .484, .152, .167, .139, .420, .462], [.137, .214, .264, .264, .558, .249, .266, .237, .504, .541]),
+                "D_reg": ([.096, .187, .205, .144, .372, -.065, .133, .103, .327, .332], [.185, .273, .293, .231, .446, .025, .222, .192, .408, .411])}
+fig, axes = plt.subplots(1, 2, figsize=(6.84, 3.6),
                          gridspec_kw={"width_ratios": [7, 10]})
 for ax, d, title in ((axes[0], lidc, "LIDC-IDRI (7 fields)"),
                      (axes[1], chaksu, "Chákṣu (10 fields)")):
@@ -37,9 +44,10 @@ for ax, d, title in ((axes[0], lidc, "LIDC-IDRI (7 fields)"),
                                          ("D_reg", ORANGE, "DUP"))):
         ax.barh(y + (1 - k) * h, d[arm], height=h - 0.03, color=col, label=lab,
                 edgecolor="white", linewidth=0.6)
+        ax.hlines(y + (1 - k) * h, *d["ci"][arm], color="#0b0b0b", lw=0.7)
     ax.axvline(0, color="#52514e", lw=0.6)
     ax.set_yticks(y, d["fields"])
-    ax.set_xlim(-0.2, 0.6)
+    ax.set_xlim(-0.26, 0.64)
     ax.set_xlabel("Spearman ρ with the panel's disagreement on that field")
     ax.set_title(title, fontsize=8.5, loc="left")
     ax.grid(axis="x", color="#e4e3df", lw=0.5)
@@ -49,17 +57,19 @@ fig.legend(h_, l_, frameon=False, loc="lower center", ncol=3, fontsize=8)
 fig.tight_layout(rect=(0, 0.07, 1, 1))
 fig.savefig("fig_perfield.pdf")
 
-# ---------------------------------------------------------------- Figure 4
-# (a) LIDC-IDRI level split (paper/analysis/level_split.py, Table 7); (b) Chaksu, three parts,
+# ---------------------------------------------------------------- Figure 3
+# (a) LIDC-IDRI level split (paper/analysis/level_split.py, Table 5); (b) Chaksu, three parts,
 # and (c) the check on planted signals (paper/analysis/level_sources.py).
 arms = ["Field-disp (ours)", "Field-soft", "DUP", "Soft-KL", "Shuffled control"]
-three = [("(a) LIDC-IDRI (CT)", arms, [[.433, .012], [.387, -.004], [.124, -.006], [.095, .000], [.112, -.011]], .74),
-         ("(b) Chákṣu (fundus)", [""] * 5, [[.180, .038, .109], [.165, .019, .094], [.137, .018, .071], [.082, .004, .124], [.019, .006, .006]], .56),
+three = [("(a) LIDC-IDRI (CT)", arms, [[.433, .012], [.387, -.004], [.124, -.006], [.095, .000], [.112, -.011]], .78),
+         ("(b) Chákṣu (fundus)", [""] * 5, [[.180, .038, .109], [.165, .019, .094], [.137, .018, .071], [.082, .004, .124], [.019, .006, .006]], .62),
          ("(c) Planted signals", ["Knows\nlevel", "Knows\nhabits", "Knows\ndisputes"], [[.165, .005, -.006], [.205, .060, .014], [.022, -.059, .230]], .50)]
+CI = {2: [(-.002, .023), (-.017, .007), (-.019, .007), (-.011, .012), (-.019, -.003)],
+      3: [(.085, .133), (.076, .114), (.046, .095), (.098, .152), (-.005, .017)]}
 fig, axes = plt.subplots(1, 3, figsize=(6.84, 2.75), gridspec_kw={"width_ratios": [1, 1.05, 1.05]})
 for ax, (t, labs, rows, xm) in zip(axes, three):
     n = len(rows); y = np.arange(n)[::-1]; cols = [GREY, BLUE] if len(rows[0]) == 2 else [GREY, ORANGE, BLUE]
-    for yi, v in zip(y, rows):
+    for i, (yi, v) in enumerate(zip(y, rows)):
         left = 0
         for x, c in zip(v, cols):
             if x > 0:
@@ -67,10 +77,12 @@ for ax, (t, labs, rows, xm) in zip(axes, three):
             elif x < -.02:
                 ax.barh(yi, x, color=c, height=.42, edgecolor="white", linewidth=.6)
         txt = " + ".join(f"{x:.3f}" for x in v).replace("+ -", "\u2212 ")
-        if n == 5:
-            ax.text(left + .012, yi, txt, va="center", fontsize=6.2, color="#0b0b0b")
+        if n == 5:                          # 95% interval of the last part, drawn from where that part starts
+            lo, hi = CI[len(v)][i]; b0 = sum(v[:-1])
+            ax.plot([b0 + lo, b0 + hi], [yi, yi], color="#0b0b0b", lw=.8); left = max(left, b0 + hi)
+            ax.text(left + .02, yi, txt, va="center", fontsize=6.2, color="#0b0b0b")
         else:
-            ax.text(0, yi + .27, txt, va="bottom", fontsize=6.2, color="#0b0b0b")
+            ax.text(.006, yi + .25, txt, va="bottom", fontsize=6.2, color="#0b0b0b")
     ax.set_yticks(y, labs, fontsize=7); ax.set_ylim(-.6, n - .4)
     ax.set_xlim(-.08 if n == 3 else 0, .32 if n == 3 else xm); ax.set_xlabel("Spearman ρ"); ax.set_title(t, fontsize=8, loc="left")
 axes[2].axvline(0, color="#52514e", lw=.6)
