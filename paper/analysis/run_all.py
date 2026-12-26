@@ -23,6 +23,7 @@ STEPS = [
     ("split",      [["level_split.py"], ["level_zero.py", "LIDC"], ["level_zero.py", "Chaksu"]]),
     ("heldout",    [["level_heldout.py", "LIDC"], ["level_heldout.py", "Chaksu"]]),
     ("robust",     [["level_robust.py", "Chaksu"]] + [["level_robust.py", "LIDC", w, t] for w in ("labelled", "all") for t in ("0", "0.2", "0.5", "1.0")]),
+    ("sources",    [["level_sources.py", "Chaksu"], ["level_sources.py", "truth"], ["level_sources.py", "LIDC"]]),
     ("reanalysis", [["reanalysis.py", c, p] for c in COHORTS for p in "ABC"]),
     ("workload",   [["review_workload.py"]]),
     ("second",     [["second_reading.py", c] for c in COHORTS]),

@@ -50,40 +50,33 @@ fig.tight_layout(rect=(0, 0.07, 1, 1))
 fig.savefig("fig_perfield.pdf")
 
 # ---------------------------------------------------------------- Figure 4
-# (a) level split of the per-field rho (paper/analysis/level_split.py, Table 7);
-# (c) what is left on Chaksu without expert effects (paper/analysis/level_robust.py).
+# (a) LIDC-IDRI level split (paper/analysis/level_split.py, Table 7); (b) Chaksu, three parts,
+# and (c) the check on planted signals (paper/analysis/level_sources.py).
 arms = ["Field-disp (ours)", "Field-soft", "DUP", "Soft-KL", "Shuffled control"]
-split = {"LIDC-IDRI (CT)": ([.433, .387, .124, .095, .112], [.012, -.004, -.006, .000, -.011]),
-         "Chákṣu (fundus)": ([.180, .166, .138, .082, .019], [.148, .114, .089, .127, .012])}
-fig, axes = plt.subplots(1, 3, figsize=(6.84, 2.75), gridspec_kw={"width_ratios": [1, 1, .95]})
-y = np.arange(5)[::-1]
-for ax, (t, (lv, wi)) in zip(axes, split.items()):
-    lv, wi = np.array(lv), np.array(wi)
-    ax.barh(y, lv, color=GREY, height=.62, edgecolor="white", linewidth=.6)
-    ax.barh(y, np.maximum(wi, 0), left=lv, color=BLUE, height=.62, edgecolor="white", linewidth=.6)
-    for yi, a, b in zip(y, lv, wi):
-        ax.text(a + max(b, 0) + .012, yi, f"{a:.3f} + {b:.3f}".replace("+ -", "\u2212 "), va="center", fontsize=6.5, color="#0b0b0b")
-    ax.set_xlim(0, .72); ax.set_ylim(-.6, 4.6)
-    ax.set_yticks(y, arms if ax is axes[0] else [""] * 5)
-    ax.set_xlabel("Spearman ρ"); ax.set_title(("(a) " if ax is axes[0] else "(b) ") + t, fontsize=8, loc="left")
-ax = axes[2]
-steps = ["As recorded", "Expert effects\nremoved", "+ all fields'\nlevels"]
-rem = {"Field-disp (ours)": (BLUE, [(.147, .124, .170), (.099, .074, .121), (.062, .038, .088)]),
-       "Expert pairs": (ORANGE, [(.054, .043, .065), (.021, .010, .031), (.008, -.002, .019)])}
-for k, (lab, (c, v)) in enumerate(rem.items()):
-    yy = np.arange(3)[::-1] + .13 - .26 * k
-    for y0, (m, lo, hi) in zip(yy, v):
-        ax.plot([lo, hi], [y0, y0], color=c, lw=1.4)
-        ax.plot(m, y0, marker="o" if k == 0 else "s", ms=4.5, color=c, ls="none")
-        ax.text(hi + .006, y0, f"{m:.3f}", va="center", fontsize=6.5, color="#0b0b0b")
-ax.axvline(0, color="#52514e", lw=.6)
-ax.set_yticks([2, 1, 0], steps, fontsize=7); ax.set_ylim(-.6, 2.6); ax.set_xlim(-.02, .22)
-ax.set_xlabel("Within-level Spearman ρ"); ax.set_title("(c) Chákṣu, equal level", fontsize=8, loc="left")
-from matplotlib.lines import Line2D
-fig.legend([Patch(color=GREY), Patch(color=BLUE), Line2D([], [], marker="o", color=BLUE, lw=1.4, ms=4.5),
-            Line2D([], [], marker="s", color=ORANGE, lw=1.4, ms=4.5)],
-           ["(a, b) follows the level", "(a, b) ranks cases of equal level", "(c) Field-disp", "(c) expert pairs agree"],
-           frameon=False, loc="lower center", ncol=4, fontsize=7.5)
+three = [("(a) LIDC-IDRI (CT)", arms, [[.433, .012], [.387, -.004], [.124, -.006], [.095, .000], [.112, -.011]], .74),
+         ("(b) Chákṣu (fundus)", [""] * 5, [[.180, .038, .109], [.165, .019, .094], [.137, .018, .071], [.082, .004, .124], [.019, .006, .006]], .56),
+         ("(c) Planted signals", ["Knows\nlevel", "Knows\nhabits", "Knows\ndisputes"], [[.165, .005, -.006], [.205, .060, .014], [.022, -.059, .230]], .50)]
+fig, axes = plt.subplots(1, 3, figsize=(6.84, 2.75), gridspec_kw={"width_ratios": [1, 1.05, 1.05]})
+for ax, (t, labs, rows, xm) in zip(axes, three):
+    n = len(rows); y = np.arange(n)[::-1]; cols = [GREY, BLUE] if len(rows[0]) == 2 else [GREY, ORANGE, BLUE]
+    for yi, v in zip(y, rows):
+        left = 0
+        for x, c in zip(v, cols):
+            if x > 0:
+                ax.barh(yi, x, left=left, color=c, height=.62 if n == 5 else .42, edgecolor="white", linewidth=.6); left += x
+            elif x < -.02:
+                ax.barh(yi, x, color=c, height=.42, edgecolor="white", linewidth=.6)
+        txt = " + ".join(f"{x:.3f}" for x in v).replace("+ -", "\u2212 ")
+        if n == 5:
+            ax.text(left + .012, yi, txt, va="center", fontsize=6.2, color="#0b0b0b")
+        else:
+            ax.text(0, yi + .27, txt, va="bottom", fontsize=6.2, color="#0b0b0b")
+    ax.set_yticks(y, labs, fontsize=7); ax.set_ylim(-.6, n - .4)
+    ax.set_xlim(-.08 if n == 3 else 0, .32 if n == 3 else xm); ax.set_xlabel("Spearman ρ"); ax.set_title(t, fontsize=8, loc="left")
+axes[2].axvline(0, color="#52514e", lw=.6)
+fig.legend([Patch(color=GREY), Patch(color=ORANGE), Patch(color=BLUE)],
+           ["follows the level", "follows the experts' habits", "beyond both (a: beyond the level)"],
+           frameon=False, loc="lower center", ncol=3, fontsize=7.5)
 fig.tight_layout(rect=(0, .07, 1, 1))
 fig.savefig("fig_level.pdf")
 print("wrote fig_perfield.pdf, fig_level.pdf")

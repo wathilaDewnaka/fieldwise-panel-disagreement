@@ -26,6 +26,8 @@ Chaksu    The five experts are identified. Expert effects are removed: each expe
           adjusted readings, and on that SD residualised as in (2) (this last step was added
           after the first run).
 Intervals fold-stratified, patient-clustered bootstrap, 1000 draws.
+SUPERSEDED for Chaksu by level_sources.py: here the habits are fitted on a panel mean that
+          contains the expert's own reading, so an odd reading can pass as a habit.
 
     python level_robust.py LIDC labelled 0.2      (or: all; tau 0 is the observed-data test)
     python level_robust.py Chaksu
