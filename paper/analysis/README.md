@@ -48,7 +48,7 @@ Each script writes a `.pkl` next to itself, and a `log_*.txt` with its printed o
 | bootstrap | `boot_triage.py <cohort> 2000 10` | triage and AUC intervals (about 45 min per cohort) |
 | lndb | `lndb_w03.py` | external LNDb table |
 | subsets | `ms_subsets.py`, `ms_subsets_w.py` | panel size, camera, median-3, rounded VCDR (Robustness) |
-| baselines | `rev_handcrafted.py`, `rev_fields_w.py`, `rev_sigma_w.py`, `rev_embed.py` | hand-crafted ridge, related fields, training-only scales, frozen ResNet-50 / DINOv2 embeddings (about 40 min; needs the torchvision ResNet-50 and DINOv2 hub weights) |
+| baselines | `rev_handcrafted.py`, `rev_fields_w.py`, `rev_sigma_w.py`, `rev_embed.py` | hand-crafted ridge, related fields, training-only scales, frozen ResNet-50 / DINOv2 embeddings, and `rev_embed.py raw` for the raw-dispersion target (about 40 min each; needs the torchvision ResNet-50 and DINOv2 hub weights) |
 | reanalysis | `reanalysis.py <cohort> A/B/C` | field prioritisation table, matched-budget figure, deployment-style table |
 | workload | `review_workload.py` | field prioritisation as highly disputed fields per 100 field reviews |
 | second | `second_reading.py <cohort>` | second-reading replay and pair-to-pair agreement (Supplementary Section S4; reads the recorded ratings, so needs pylidc and the Chákṣu release CSVs) |
@@ -57,6 +57,10 @@ Each script writes a `.pkl` next to itself, and a `log_*.txt` with its printed o
 | external | `lndb_prio.py` | field prioritisation on LNDb |
 | reference | `anchor.py` | disagreement and the reference diagnosis |
 | audits | `bin_audit.py`, `clamp_audit.py` | annotation-dependent preprocessing (Robustness) |
+| level | `level_aware.py` | level-aware evaluation: level-only references, level-adjusted rho (on Chákṣu against the camera-normalised mean recorded value; needs the raw Chákṣu tables under `chaksu_raw`), independent readers, all 1377 nodules, LNDb (about 30 min; needs the DINOv2 embeddings cached by `rev_embed.py`) |
+| perfield | `perfield_ci.py` | Field-disp minus Field-soft and DUP on every field, with patient-clustered intervals (about 10 min) |
+| levelx | `level_extra.py` | level-aware contrasts needing no network: the frozen DINOv2 and hand-crafted ridge baselines raw and level-adjusted, Field-disp minus every arm and baseline, and the adjustment for all fields' levels (about 30 min) |
+| netlevel | `network_level.py` | the network-predicted level (Section 3.5.5, reference iv; Table 7): the level read from the rating histograms of the saved seed-42 LIDC-IDRI networks, mapped to expected disagreement, against Field-disp at the same seed. Reads `paper/predictions/lidc_network_levels_s42.npz`, which `network_level_infer.py` rebuilds from the weights (weights not released) |
 | dispersion | `rev_dispersion.py <cohort>` | every arm re-scored against seven other dispersion measures (Robustness, Table A.1; about 2 h per cohort) |
 | stability | `boot_triage.py <cohort> 500 50 0,1,2,3,4 halv50`, `halving_check.py` | triage intervals with 50 halvings per draw (about 50 min per cohort) |
 | print | `ms_print_w03.py`, `extra_w03.py`, `drop_bkl.py`, `rean_print.py` | print the numbers as quoted in the text |

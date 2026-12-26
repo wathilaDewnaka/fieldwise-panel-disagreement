@@ -10,6 +10,8 @@ inner CV, scored on the fold's centred test images; H_fld minus the baseline wit
 the seed-pooled, patient-clustered bootstrap.
 
     python rev_embed.py            (both cohorts, both backbones)
+    python rev_embed.py raw        (the same ridge regressions fitted to the raw
+                                    dispersion instead of the rank-normal target)
 """
 ROOT = __import__("pathlib").Path(__file__).resolve().parents[2].as_posix()  # repository root
 import sys, os, json, pickle, time
@@ -30,6 +32,7 @@ rank_normal, ridge_cv = g["rank_normal"], g["ridge_cv"]
 os.chdir(ROOT)
 torch.set_num_threads(8)
 t0 = time.time()
+RAW = len(sys.argv) > 1 and sys.argv[1] == "raw"
 
 
 def backbone(name):
@@ -90,7 +93,7 @@ for coh in ("LIDC", "Chaksu"):
             Ptest = np.zeros_like(Dt)
             for j in range(Dt.shape[1]):
                 ok = np.isfinite(Df[:, j])
-                w, _ = ridge_cv(Xf[ok], rank_normal(Df[ok, j], Df[ok, j]), rng,
+                w, _ = ridge_cv(Xf[ok], Df[ok, j] if RAW else rank_normal(Df[ok, j], Df[ok, j]), rng,
                                 lams=10.0 ** np.arange(0, 7))
                 Ptest[:, j] = Xt @ w
             cl = np.asarray(runs[42][k][CLAIM]["test_clusters"])
@@ -108,5 +111,5 @@ for coh in ("LIDC", "Chaksu"):
         summary[(coh, bb)] = (np.mean(point["embed"]), np.mean(point[CLAIM]), d.mean(), lo, hi, int((d > 0).sum()))
         print(f"== {coh} {bb}: per-field rho {np.mean(point['embed']):.3f}; H_fld {np.mean(point[CLAIM]):.3f}; "
               f"H_fld - embed {d.mean():+.3f} [{lo:+.3f},{hi:+.3f}] {int((d > 0).sum())}/{len(d)}", flush=True)
-pickle.dump(summary, open(os.path.join(HERE, "rev_embed.pkl"), "wb"))
+pickle.dump(summary, open(os.path.join(HERE, "rev_embed_raw.pkl" if RAW else "rev_embed.pkl"), "wb"))
 print("DONE", time.time() - t0)
