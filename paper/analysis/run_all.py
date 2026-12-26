@@ -28,6 +28,8 @@ STEPS = [
     ("reanalysis", [["reanalysis.py", c, p] for c in COHORTS for p in "ABC"]),
     ("workload",   [["review_workload.py"]]),
     ("second",     [["second_reading.py", c] for c in COHORTS]),
+    ("first",      [["first_reading.py", c] for c in COHORTS]),
+    ("firstlndb",  [["first_reading_lndb.py"]]),
     ("glaucoma",   [["glaucoma_votes.py"]]),
     ("routing",    [["field_routing.py", c] for c in COHORTS] + [["undecided_routing.py"]]),
     ("external",   [["lndb_prio.py"]]),
@@ -39,14 +41,14 @@ STEPS = [
     ("print",      [["ms_print_w03.py"], ["extra_w03.py"], ["drop_bkl.py"], ["rean_print.py"]]),
 ]
 
-# The LNDb outputs are not redistributed (LNDb's licence); without them the two
+# The LNDb outputs are not redistributed (LNDb's licence); without them the three
 # external-cohort steps are skipped and everything else runs.
 LNDB = any((HERE.parents[1] / "data" / "runs").glob("**/external_lndb/checkpoints/*.result.json"))
 only = set(sys.argv[1:])
 for name, cmds in STEPS:
     if only and name not in only:
         continue
-    if name in ("lndb", "external") and not LNDB:
+    if name in ("lndb", "external", "firstlndb") and not LNDB:
         print(f"{name:10s} skipped: no LNDb results under data/runs", flush=True)
         continue
     for cmd in cmds:

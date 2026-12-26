@@ -52,6 +52,8 @@ Each script writes a `.pkl` next to itself, and a `log_*.txt` with its printed o
 | reanalysis | `reanalysis.py <cohort> A/B/C` | field prioritisation table, matched-budget figure, deployment-style table |
 | workload | `review_workload.py` | field prioritisation as highly disputed fields per 100 field reviews |
 | second | `second_reading.py <cohort>` | second-reading replay and pair-to-pair agreement (Supplementary Section S4; reads the recorded ratings, so needs pylidc and the Chákṣu release CSVs) |
+| first | `first_reading.py <cohort>` | the first-reading rule (a table of the first rating, no image) against the image signals, and rules that join the two; the protocol, including the claim that failed, is in the file (Section 4.3, Supplementary Section S4; about 1 min on LIDC-IDRI, 4 min on Chákṣu; same inputs as `second`) |
+| firstlndb | `first_reading_lndb.py` | the same rules on LNDb with the LIDC-IDRI tables applied unchanged (about 90 s; needs the LNDb outputs) |
 | glaucoma | `glaucoma_votes.py` | predicted VCDR disagreement and split glaucoma decisions (Chákṣu) |
 | routing | `field_routing.py <cohort>`, `undecided_routing.py` | combining the fields for routing, event counts and the margin, seed ensemble; routing of the undecided nodules |
 | external | `lndb_prio.py` | field prioritisation on LNDb |

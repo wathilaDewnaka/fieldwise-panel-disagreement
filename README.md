@@ -5,7 +5,7 @@
 Code for the paper
 
 > W. Karunathilake, G. Poravi, A. Aponso, M. Edirisooriya, S. A. Theodossiadis.
-> *What do reader-disagreement scores measure? A level-aware evaluation on
+> *Field-level prediction of expert-panel disagreement for review prioritisation in
 > lung-nodule CT and glaucoma fundus images.* Submitted to Biomedical Signal Processing and Control.
 
 **Check your own disagreement score.** `source_split` divides a Spearman correlation, or an AUC,
