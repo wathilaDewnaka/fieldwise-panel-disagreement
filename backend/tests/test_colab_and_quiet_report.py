@@ -39,6 +39,7 @@ def test_a_dropped_drive_read_is_retried(tmp_path, monkeypatch):
 
 
 def test_colab_is_detected_from_its_environment(monkeypatch):
+    monkeypatch.delenv("FDP_PLATFORM", raising=False)
     monkeypatch.delenv("KAGGLE_KERNEL_RUN_TYPE", raising=False)
     monkeypatch.setenv("COLAB_GPU", "1")
     if not session.Path("/kaggle/input").is_dir():

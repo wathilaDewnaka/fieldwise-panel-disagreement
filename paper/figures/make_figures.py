@@ -49,37 +49,46 @@ fig.legend(h_, l_, frameon=False, loc="lower center", ncol=3, fontsize=8)
 fig.tight_layout(rect=(0, 0.07, 1, 1))
 fig.savefig("fig_perfield.pdf")
 
-# ---------------------------------------------------------------- Figure 3
-rules = ["Uncertainty threshold, 5%", "Certainty, same automation",
-         "Rule with Field-soft signal (strongest baseline)", "Rule with Field-disp signal (ours)"]
-cols = [GREY, PURPLE, AQUA, BLUE]
-# missed positives per 1000 cases; % of highly disputed cases cleared as negative
-data = {"LIDC-IDRI": {"missed": [30.9, 14.1, 8.6, 6.4],
-                      "disputed": [24.0, 14.1, 11.6, 9.4]},
-        "Chákṣu": {"missed": [9.3, 3.3, 5.4, 5.0],
-                   "disputed": [58.3, 39.0, 20.7, 20.4]}}
-fig, axes = plt.subplots(1, 4, figsize=(6.84, 2.45))
-for j, (coh, d) in enumerate(data.items()):
-    for i, (key, lab) in enumerate((("missed", "Missed positives per 1000"),
-                                    ("disputed", "Highly disputed cleared (%)"))):
-        ax = axes[2 * j + i]
-        x = np.arange(4)
-        ax.bar(x, d[key], color=cols, width=0.7, edgecolor="white", linewidth=0.6)
-        for xi, v in zip(x, d[key]):
-            ax.text(xi, v, f"{v:.1f}", ha="center", va="bottom", fontsize=7,
-                    color="#0b0b0b")
-        ax.set_xticks([])
-        ax.set_title(f"{coh}\n{lab}", fontsize=8, loc="left")
-        ax.set_ylim(0, max(d[key]) * 1.18)
-        ax.grid(axis="y", color="#e4e3df", lw=0.5)
-        ax.set_axisbelow(True)
-fig.legend([Patch(color=c) for c in cols], rules, frameon=False, loc="lower center",
-           ncol=2, fontsize=8)
-fig.tight_layout(rect=(0, 0.13, 1, 1))
-fig.savefig("fig_served.pdf")
-print("wrote fig_perfield.pdf, fig_served.pdf")
+# ---------------------------------------------------------------- Figure 4
+# (a) level split of the per-field rho (paper/analysis/level_split.py, Table 7);
+# (b) reader pairs against no-dispute panels (paper/analysis/level_heldout.py).
+arms = ["Field-disp (ours)", "Field-soft", "DUP", "Soft-KL", "Shuffled control"]
+split = {"LIDC-IDRI (CT)": ([.433, .387, .124, .095, .112], [.012, -.004, -.006, .000, -.011]),
+         "Chákṣu (fundus)": ([.180, .166, .138, .082, .019], [.148, .114, .089, .127, .012])}
+fig, axes = plt.subplots(1, 3, figsize=(6.84, 2.75), gridspec_kw={"width_ratios": [1, 1, .95]})
+y = np.arange(5)[::-1]
+for ax, (t, (lv, wi)) in zip(axes, split.items()):
+    lv, wi = np.array(lv), np.array(wi)
+    ax.barh(y, lv, color=GREY, height=.62, edgecolor="white", linewidth=.6)
+    ax.barh(y, np.maximum(wi, 0), left=lv, color=BLUE, height=.62, edgecolor="white", linewidth=.6)
+    for yi, a, b in zip(y, lv, wi):
+        ax.text(a + max(b, 0) + .012, yi, f"{a:.3f} + {b:.3f}".replace("+ -", "\u2212 "), va="center", fontsize=6.5, color="#0b0b0b")
+    ax.set_xlim(0, .72); ax.set_ylim(-.6, 4.6)
+    ax.set_yticks(y, arms if ax is axes[0] else [""] * 5)
+    ax.set_xlabel("Spearman ρ"); ax.set_title(("(a) " if ax is axes[0] else "(b) ") + t, fontsize=8, loc="left")
+ax = axes[2]
+rows = [("CT: reader pairs\nagree on disputes", .156, None, (.184, .158, .210)),
+        ("CT: Field-disp,\nheld-out level", .153, None, (.146, .125, .164)),
+        ("Fundus: reader pairs\nagree, equal level", .053, (.043, .065), (0, 0, 0))]
+for k, (lab, ob, oc, (m, lo, hi)) in enumerate(rows):
+    yy = 2 - k
+    ax.plot([lo, hi], [yy + .14] * 2, color=GREY, lw=5, solid_capstyle="butt", alpha=.55)
+    ax.plot(m, yy + .14, marker="|", ms=9, color="#52514e", ls="none")
+    if oc:
+        ax.plot(oc, [yy - .14] * 2, color=BLUE, lw=1.4)
+    ax.plot(ob, yy - .14, marker="o", ms=5, color=BLUE, ls="none")
+ax.set_yticks([2, 1, 0], [r[0] for r in rows], fontsize=7); ax.set_ylim(-.6, 2.6); ax.set_xlim(-.012, .24)
+ax.set_xlabel("Spearman ρ"); ax.set_title("(c) Beyond the level", fontsize=8, loc="left")
+from matplotlib.lines import Line2D
+fig.legend([Patch(color=GREY), Patch(color=BLUE), Line2D([], [], marker="o", color=BLUE, ls="none", ms=5),
+            Line2D([], [], marker="|", color="#52514e", ls="none", ms=9)],
+           ["follows the rating level", "ranks cases of equal level", "(c) observed", "(c) no-dispute panels"],
+           frameon=False, loc="lower center", ncol=4, fontsize=7.5)
+fig.tight_layout(rect=(0, .07, 1, 1))
+fig.savefig("fig_level.pdf")
+print("wrote fig_perfield.pdf, fig_level.pdf")
 
-# ---------------------------------------------------------------- Figure 3
+# ---------------------------------------------------------------- Supplementary Figure S1
 # Matched reading budgets: share of the Confidence classifier's negative calls sent
 # to a reader, chosen by each signal; label-free cuts (reanalysis of saved test
 # predictions). Means over three seeds and five folds.

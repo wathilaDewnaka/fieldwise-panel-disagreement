@@ -21,6 +21,7 @@ STEPS = [
     ("levelx",     [["level_extra.py"]]),
     ("netlevel",   [["network_level.py"]]),
     ("split",      [["level_split.py"], ["level_zero.py", "LIDC"], ["level_zero.py", "Chaksu"]]),
+    ("heldout",    [["level_heldout.py", "LIDC"], ["level_heldout.py", "Chaksu"]]),
     ("reanalysis", [["reanalysis.py", c, p] for c in COHORTS for p in "ABC"]),
     ("workload",   [["review_workload.py"]]),
     ("second",     [["second_reading.py", c] for c in COHORTS]),
