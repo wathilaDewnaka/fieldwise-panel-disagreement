@@ -94,6 +94,33 @@ fig.savefig("fig_level.pdf")
 print("wrote fig_perfield.pdf, fig_level.pdf")
 
 # ---------------------------------------------------------------- Supplementary Figure S1
+# Triage outcomes of six rules, the values of Supplementary Table S6
+# (paper/analysis/ms_w03.py). Means over three seeds and five folds.
+GOLD, LIGHT = "#d9a21b", "#c9c8c3"
+rules = [("Uncertainty threshold, 5%", GREY), ("Certainty, same automation", PURPLE),
+         ("Random referral, same shares", LIGHT), ("Rule with Soft-KL signal", GOLD),
+         ("Rule with Field-soft signal", AQUA), ("Rule with Field-disp signal (ours)", BLUE)]
+served = {"LIDC-IDRI": ([24.0, 14.1, 10.4, 13.3, 11.6, 9.4], [30.9, 14.1, 12.1, 11.9, 8.6, 6.4]),
+          "Chákṣu": ([58.3, 39.0, 30.3, 20.4, 20.7, 20.4], [9.3, 3.3, 3.7, 5.8, 5.4, 5.0])}
+fig, axes = plt.subplots(1, 4, figsize=(6.84, 2.6))
+for j, (coh, d) in enumerate(served.items()):
+    for i, lab in enumerate(("Highly disputed cleared (%)", "Missed positives per 1000")):
+        ax = axes[2 * j + i]
+        ax.bar(range(6), d[i], width=0.78, color=[c for _, c in rules])
+        for x, v in enumerate(d[i]):
+            ax.text(x, v, f"{v:.1f}", ha="center", va="bottom", fontsize=6.2, color="#0b0b0b")
+        ax.set_title(f"{coh}\n{lab}", fontsize=8, loc="left")
+        ax.set_xticks([])
+        ax.set_ylim(0, max(d[i]) * 1.12)
+        ax.grid(axis="y", color="#e4e3df", lw=0.5)
+        ax.set_axisbelow(True)
+fig.legend([Patch(color=c) for _, c in rules], [n for n, _ in rules], frameon=False,
+           loc="lower center", ncol=3, fontsize=7)
+fig.tight_layout(rect=(0, 0.14, 1, 1))
+fig.savefig("fig_served.pdf")
+print("wrote fig_served.pdf")
+
+# ---------------------------------------------------------------- Supplementary Figure S2
 # Matched reading budgets: share of the Confidence classifier's negative calls sent
 # to a reader, chosen by each signal; label-free cuts (reanalysis of saved test
 # predictions). Means over three seeds and five folds.
