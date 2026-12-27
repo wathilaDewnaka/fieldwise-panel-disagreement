@@ -25,6 +25,7 @@ STEPS = [
     ("robust",     [["level_robust.py", "Chaksu"]] + [["level_robust.py", "LIDC", w, t] for w in ("labelled", "all") for t in ("0", "0.2", "0.5", "1.0")]),
     ("sources",    [["level_sources.py", "Chaksu"], ["level_sources.py", "truth"], ["level_sources.py", "LIDC"]]),
     ("bound",      [["level_bound.py", c] for c in ("LIDC", "Chaksu", "LNDb")] + [["perfield_intervals.py", c] for c in ("LIDC", "Chaksu")]),
+    ("embedfair",  [["rev_embed_fair.py", c] for c in COHORTS]),
     ("meancorr",   [["mean_corrected.py", c] for c in ("LIDC", "Chaksu")]),
     ("meancorrlndb", [["mean_corrected.py", "LNDb"]]),
     ("reanalysis", [["reanalysis.py", c, p] for c in COHORTS for p in "ABC"]),
