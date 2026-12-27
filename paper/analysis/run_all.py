@@ -25,6 +25,8 @@ STEPS = [
     ("robust",     [["level_robust.py", "Chaksu"]] + [["level_robust.py", "LIDC", w, t] for w in ("labelled", "all") for t in ("0", "0.2", "0.5", "1.0")]),
     ("sources",    [["level_sources.py", "Chaksu"], ["level_sources.py", "truth"], ["level_sources.py", "LIDC"]]),
     ("bound",      [["level_bound.py", c] for c in ("LIDC", "Chaksu", "LNDb")] + [["perfield_intervals.py", c] for c in ("LIDC", "Chaksu")]),
+    ("meancorr",   [["mean_corrected.py", c] for c in ("LIDC", "Chaksu")]),
+    ("meancorrlndb", [["mean_corrected.py", "LNDb"]]),
     ("reanalysis", [["reanalysis.py", c, p] for c in COHORTS for p in "ABC"]),
     ("workload",   [["review_workload.py"]]),
     ("second",     [["second_reading.py", c] for c in COHORTS]),
@@ -41,14 +43,14 @@ STEPS = [
     ("print",      [["ms_print_w03.py"], ["extra_w03.py"], ["drop_bkl.py"], ["rean_print.py"]]),
 ]
 
-# The LNDb outputs are not redistributed (LNDb's licence); without them the three
+# The LNDb outputs are not redistributed (LNDb's licence); without them the four
 # external-cohort steps are skipped and everything else runs.
 LNDB = any((HERE.parents[1] / "data" / "runs").glob("**/external_lndb/checkpoints/*.result.json"))
 only = set(sys.argv[1:])
 for name, cmds in STEPS:
     if only and name not in only:
         continue
-    if name in ("lndb", "external", "firstlndb") and not LNDB:
+    if name in ("lndb", "external", "firstlndb", "meancorrlndb") and not LNDB:
         print(f"{name:10s} skipped: no LNDb results under data/runs", flush=True)
         continue
     for cmd in cmds:

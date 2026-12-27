@@ -44,7 +44,7 @@ Each script writes a `.pkl` next to itself, and a `log_*.txt` with its printed o
 | Step | Script(s) | Manuscript |
 |---|---|---|
 | compute | `ms_compute.py` | triage rows of unchanged arms, reused by `ms_w03.py` |
-| main | `ms_w03.py <cohort> <seed>` | main tables: per-field ρ, S1–S4, AUC, triage |
+| main | `ms_w03.py <cohort> <seed>` | main tables: per-field ρ, M1–M4 of the paper (`s1`–`s4` in the code), AUC, triage |
 | bootstrap | `boot_triage.py <cohort> 2000 10` | triage and AUC intervals (about 45 min per cohort) |
 | lndb | `lndb_w03.py` | external LNDb table |
 | subsets | `ms_subsets.py`, `ms_subsets_w.py` | panel size, camera, median-3, rounded VCDR (Robustness) |
@@ -68,7 +68,8 @@ Each script writes a `.pkl` next to itself, and a `log_*.txt` with its printed o
 | robust | `level_robust.py` | LIDC-IDRI: planted disputes, which show that the pair-to-pair test has no power there (Supplementary S3; about 3 min per setting). Chákṣu: a first version of the habit removal, superseded by `level_sources.py` (needs the feature cache of `rev_handcrafted.py`). No network is trained |
 | sources | `level_sources.py` | the exact split into level, expert habits and remainder on Chákṣu, the pair-to-pair agreement with habits removed, and the check of the split on planted signals, on Chákṣu and LIDC-IDRI (Section 4.2, Fig. 3; Supplementary S3; under 5 min each; needs the raw Chákṣu annotations). No network is trained |
 | bound | `level_bound.py`, `perfield_intervals.py` | the largest rho and AUC that any function of the rating level can reach, the level split of the AUC for highly disputed pairs (Section 4.2; Supplementary S3), and the per-field intervals of Fig. 2; uses `field_disagreement.metrics.source_split`, the released function for other datasets (about 1 min each). Nothing is trained or fitted |
-| dispersion | `rev_dispersion.py <cohort>` | every arm re-scored against seven other dispersion measures (Robustness, Table A.1; about 2 h per cohort) |
+| meancorr, meancorrlndb | `mean_corrected.py <cohort>` | the stored predictions scored against the relative SD of Mestdagh et al. (2018), the SD divided by the largest one possible at the observed mean, with its level-only bound and level split (Section 4.2; Supplementary S3; under a minute; LNDb needs its outputs) |
+| dispersion | `rev_dispersion.py <cohort>` | every arm re-scored against seven other dispersion measures (Supplementary Table S5; about 2 h per cohort) |
 | stability | `boot_triage.py <cohort> 500 50 0,1,2,3,4 halv50`, `halving_check.py` | triage intervals with 50 halvings per draw (about 50 min per cohort) |
 | print | `ms_print_w03.py`, `extra_w03.py`, `drop_bkl.py`, `rean_print.py` | print the numbers as quoted in the text |
 
