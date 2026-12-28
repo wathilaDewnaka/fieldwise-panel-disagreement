@@ -44,7 +44,7 @@ Each script writes a `.pkl` next to itself, and a `log_*.txt` with its printed o
 | Step | Script(s) | Manuscript |
 |---|---|---|
 | compute | `ms_compute.py` | triage rows of unchanged arms, reused by `ms_w03.py` |
-| main | `ms_w03.py <cohort> <seed>` | main tables: per-field ρ, M1–M4 of the paper (`s1`–`s4` in the code), AUC, triage |
+| main | `ms_w03.py <cohort> <seed>` | main tables: per-field ρ, the secondary metrics of Supplementary Table S10 (`s1`–`s4` in the code), AUC, triage |
 | bootstrap | `boot_triage.py <cohort> 2000 10` | triage and AUC intervals (about 45 min per cohort) |
 | lndb | `lndb_w03.py` | external LNDb table |
 | subsets | `ms_subsets.py`, `ms_subsets_w.py` | panel size, camera, median-3, rounded VCDR (Robustness) |
@@ -62,8 +62,8 @@ Each script writes a `.pkl` next to itself, and a `log_*.txt` with its printed o
 | level | `level_aware.py` | level-aware evaluation: level-only references, level-adjusted rho (on Chákṣu against the camera-normalised mean recorded value; needs the raw Chákṣu tables under `chaksu_raw`), independent readers, all 1377 nodules, LNDb (about 30 min; needs the DINOv2 embeddings cached by `rev_embed.py`) |
 | perfield | `perfield_ci.py` | Field-disp minus Field-soft and DUP on every field, with patient-clustered intervals (about 10 min) |
 | levelx | `level_extra.py` | level-aware contrasts needing no network: the frozen DINOv2 and hand-crafted ridge baselines raw and level-adjusted, Field-disp minus every arm and baseline, and the adjustment for all fields' levels (about 30 min) |
-| netlevel | `network_level.py` | the network-predicted level (Section 3.6, reference iv; Table 5): the level read from the rating histograms of the saved seed-42 LIDC-IDRI networks, mapped to expected disagreement, against Field-disp at the same seed. Reads `paper/predictions/lidc_network_levels_s42.npz`, which `network_level_infer.py` rebuilds from the weights (weights not released) |
-| split | `level_split.py`, `level_zero.py` | the exact level split of Spearman's rho (Section 3.6, Eq. 5; Table 5) with its ceilings, permutation test and intervals, all 1377 LIDC-IDRI nodules, the absolute SD of the Chákṣu size fields; each arm's level-adjusted rho with its interval against zero. Scoring of stored predictions only, nothing is trained (under 3 min each; `LS_BIN=4` or `16` repeats the Chákṣu split with other stratum sizes) |
+| netlevel | `network_level.py` | the network-predicted level (Supplementary Section S5, reference iv; Table S13): the level read from the rating histograms of the saved seed-42 LIDC-IDRI networks, mapped to expected disagreement, against Field-disp at the same seed. Reads `paper/predictions/lidc_network_levels_s42.npz`, which `network_level_infer.py` rebuilds from the weights (weights not released) |
+| split | `level_split.py`, `level_zero.py` | the exact level split of Spearman's rho (Section 3.6, Eq. 5; Supplementary Table S12) with its ceilings, permutation test and intervals, all 1377 LIDC-IDRI nodules, the absolute SD of the Chákṣu size fields; each arm's level-adjusted rho with its interval against zero. Scoring of stored predictions only, nothing is trained (under 3 min each; `LS_BIN=4` or `16` repeats the Chákṣu split with other stratum sizes) |
 | heldout | `level_heldout.py` | the level split with the level read from held-out readers, the pair-to-pair reliability of the panels with the approximate highest expected rho, and 500 simulated LIDC-IDRI panels that differ by chance alone (Section 4.2, Supplementary S3; under 2 min each). No network is trained |
 | robust | `level_robust.py` | LIDC-IDRI: planted disputes, which show that the pair-to-pair test has no power there (Supplementary S3; about 3 min per setting). Chákṣu: a first version of the habit removal, superseded by `level_sources.py` (needs the feature cache of `rev_handcrafted.py`). No network is trained |
 | sources | `level_sources.py` | the exact split into level, expert habits and remainder on Chákṣu, the pair-to-pair agreement with habits removed, and the check of the split on planted signals, on Chákṣu and LIDC-IDRI (Section 4.2, Fig. 3; Supplementary S3; under 5 min each; needs the raw Chákṣu annotations). No network is trained |
@@ -86,4 +86,4 @@ a fixed rule, stated in the script).
 * `ROOT` (the repository root) is derived from each script's location; scripts can
   be run from any working directory.
 
-The metrics that the paper calls M1 to M4 are named `s1` to `s4` in the code and result files.
+The secondary metrics of Supplementary Table S10 (report-level ρ, partial ρ, contested AUC, contested leakage) are named `s1` to `s4` in the code and result files.

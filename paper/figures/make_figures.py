@@ -35,8 +35,8 @@ chaksu["ci"] = {"H_fld": ([.172, .239, .282, .216, .495, .172, .180, .179, .434,
                 "D_reg": ([.096, .187, .205, .144, .372, -.065, .133, .103, .327, .332], [.185, .273, .293, .231, .446, .025, .222, .192, .408, .411])}
 fig, axes = plt.subplots(1, 2, figsize=(6.84, 3.6),
                          gridspec_kw={"width_ratios": [7, 10]})
-for ax, d, title in ((axes[0], lidc, "LIDC-IDRI (7 fields)"),
-                     (axes[1], chaksu, "Chákṣu (10 fields)")):
+for ax, d, title in ((axes[0], lidc, "Lung nodule dataset (LIDC-IDRI)"),
+                     (axes[1], chaksu, "Fundus dataset (Chákṣu)")):
     y = np.arange(len(d["fields"]))[::-1]
     h = 0.26
     for k, (arm, col, lab) in enumerate((("H_fld", BLUE, "Field-disp (ours)"),
@@ -58,38 +58,38 @@ fig.tight_layout(rect=(0, 0.07, 1, 1))
 fig.savefig("fig_perfield.pdf")
 
 # ---------------------------------------------------------------- Figure 3
-# (a) LIDC-IDRI level split (paper/analysis/level_split.py, Table 5); (b) Chaksu, three parts,
-# and (c) the check on planted signals (paper/analysis/level_sources.py).
+# (a) LIDC-IDRI level split (paper/analysis/level_split.py); (b) Chaksu, three parts
+# (paper/analysis/level_sources.py). The check on planted signals is a supplementary table.
 arms = ["Field-disp (ours)", "Field-soft", "DUP", "Soft-KL", "Shuffled control"]
-three = [("(a) LIDC-IDRI (CT)", arms, [[.433, .012], [.387, -.004], [.124, -.006], [.095, .000], [.112, -.011]], .78),
-         ("(b) Chákṣu (fundus)", [""] * 5, [[.180, .038, .109], [.165, .019, .094], [.137, .018, .071], [.082, .004, .124], [.019, .006, .006]], .62),
-         ("(c) Planted signals", ["Knows\nlevel", "Knows\nhabits", "Knows\ndisputes"], [[.165, .005, -.006], [.205, .060, .014], [.022, -.059, .230]], .50)]
+two = [("(a) Lung nodule dataset (LIDC-IDRI)", arms, [[.433, .012], [.387, -.004], [.124, -.006], [.095, .000], [.112, -.011]], .68),
+       ("(b) Fundus dataset (Chákṣu)", [""] * 5, [[.180, .038, .109], [.165, .019, .094], [.137, .018, .071], [.082, .004, .124], [.019, .006, .006]], .56)]
 CI = {2: [(-.002, .023), (-.017, .007), (-.019, .007), (-.011, .012), (-.019, -.003)],
       3: [(.085, .133), (.076, .114), (.046, .095), (.098, .152), (-.005, .017)]}
-fig, axes = plt.subplots(1, 3, figsize=(6.84, 2.75), gridspec_kw={"width_ratios": [1, 1.05, 1.05]})
-for ax, (t, labs, rows, xm) in zip(axes, three):
-    n = len(rows); y = np.arange(n)[::-1]; cols = [GREY, BLUE] if len(rows[0]) == 2 else [GREY, ORANGE, BLUE]
+fig, axes = plt.subplots(1, 2, figsize=(6.84, 2.6))
+for ax, (title, labs, rows, xm) in zip(axes, two):
+    y = np.arange(5)[::-1]
+    cols = [GREY, BLUE] if len(rows[0]) == 2 else [GREY, ORANGE, BLUE]
     for i, (yi, v) in enumerate(zip(y, rows)):
         left = 0
         for x, c in zip(v, cols):
             if x > 0:
-                ax.barh(yi, x, left=left, color=c, height=.62 if n == 5 else .42, edgecolor="white", linewidth=.6); left += x
-            elif x < -.02:
-                ax.barh(yi, x, color=c, height=.42, edgecolor="white", linewidth=.6)
+                ax.barh(yi, x, left=left, color=c, height=.62, edgecolor="white", linewidth=.6)
+                left += x
+        # 95% interval of the last part, drawn from where that part starts
+        lo, hi = CI[len(v)][i]
+        b0 = sum(v[:-1])
+        ax.plot([b0 + lo, b0 + hi], [yi, yi], color="#0b0b0b", lw=.8)
         txt = " + ".join(f"{x:.3f}" for x in v).replace("+ -", "\u2212 ")
-        if n == 5:                          # 95% interval of the last part, drawn from where that part starts
-            lo, hi = CI[len(v)][i]; b0 = sum(v[:-1])
-            ax.plot([b0 + lo, b0 + hi], [yi, yi], color="#0b0b0b", lw=.8); left = max(left, b0 + hi)
-            ax.text(left + .02, yi, txt, va="center", fontsize=6.2, color="#0b0b0b")
-        else:
-            ax.text(.006, yi + .25, txt, va="bottom", fontsize=6.2, color="#0b0b0b")
-    ax.set_yticks(y, labs, fontsize=7); ax.set_ylim(-.6, n - .4)
-    ax.set_xlim(-.08 if n == 3 else 0, .32 if n == 3 else xm); ax.set_xlabel("Spearman ρ"); ax.set_title(t, fontsize=8, loc="left")
-axes[2].axvline(0, color="#52514e", lw=.6)
+        ax.text(max(left, b0 + hi) + .012, yi, txt, va="center", fontsize=7, color="#0b0b0b")
+    ax.set_yticks(y, labs, fontsize=8)
+    ax.set_ylim(-.6, 4.6)
+    ax.set_xlim(0, xm)
+    ax.set_xlabel("Per-field Spearman ρ")
+    ax.set_title(title, fontsize=8.5, loc="left")
 fig.legend([Patch(color=GREY), Patch(color=ORANGE), Patch(color=BLUE)],
-           ["follows the level", "follows the experts' habits", "beyond both (a: beyond the level)"],
-           frameon=False, loc="lower center", ncol=3, fontsize=7.5)
-fig.tight_layout(rect=(0, .07, 1, 1))
+           ["Rating level", "Experts' habits", "(a) Within equal levels; (b) remainder"],
+           frameon=False, loc="lower center", ncol=3, fontsize=8)
+fig.tight_layout(rect=(0, .08, 1, 1))
 fig.savefig("fig_level.pdf")
 print("wrote fig_perfield.pdf, fig_level.pdf")
 

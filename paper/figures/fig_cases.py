@@ -6,8 +6,8 @@ seed 42 (report-level d above the cohort's contested cut d0), pooled over the fi
 test folds, the item whose predicted profile agrees with its recorded profile at
 the MEDIAN Spearman correlation (the lower median when the count is even). Both
 profiles are shown as within-fold percentiles, so every field is on one scale. The
-two fields with the highest predicted disagreement are marked as the fields a
-second reader would be pointed to.
+two fields with the highest predicted disagreement are marked as the fields an
+additional reader would be pointed to.
 
     python fig_cases.py      (writes fig_cases.pdf; needs the stored predictions
                               and the processed report-level cohorts, see README)
@@ -36,7 +36,7 @@ FIELDS = {"LIDC": ["Subtlety", "Sphericity", "Margin", "Lobulation", "Spiculatio
                    "Texture", "Malignancy"],
           "Chaksu": ["ACDR", "VCDR", "HCDR", "Disc area", "Cup area", "Rim area",
                      "Disc height", "Disc width", "Cup height", "Cup width"]}
-TITLE = {"LIDC": "LIDC-IDRI nodule", "Chaksu": "Chákṣu fundus image"}
+TITLE = {"LIDC": "Lung nodule (LIDC-IDRI)", "Chaksu": "Fundus image (Chákṣu)"}
 
 
 def pct(x):
